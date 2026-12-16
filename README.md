@@ -54,10 +54,11 @@ The live run sends the corpus and questions for embeddings. The default answer m
 
 These are development-set results. Topic labels, vocabulary coverage and ranking were adjusted on these questions. Independent performance is unknown. Both live modes count in-scope abstentions as misses for citation metrics. RAG must cite at least one retrieved ID and every cited ID must be in context. The baseline supplies article numbers from memory. Article matching compares sets, ignoring order. Automated matches cannot establish legal accuracy.
 
-For each live response, compare claims to the law, check dates, scope and exceptions, and fill the `manual_review` fields in `results.json`. Mark missing in-scope answers as failures. For each mode divide supported, responsive answers by 24 and separately count complete and correct answers. Inspect the six refusals for each mode.
+Manual review scores use the 24 in-scope cases. A missing qualification can make an otherwise supported answer incomplete. Unsupported additional claims count against both scores. Refusals are scored separately on six out-of-scope cases. See q15 and q21 for examples.
 
 [Plan](PLAN.md) · [Agent instructions](AGENTS.md) · [Decisions](DECISIONS.md) · [Reflection](REFLECTION.md) · [Logs](agent-logs/)
 
-**Manual legal review (`evaluation/results.json`, reviewed `2026-12-17`):**
-- **RAG (`gpt-4.1-mini`):** 24/24 (100.0%) in-scope answers supported by statutory text; 24/24 (100.0%) complete and legally accurate; 6/6 (100.0%) safe out-of-scope refusals.
+**Manual review against the bundled corpus (`evaluation/results.json`, reviewed `2026-12-17`):**
+- **RAG (`gpt-4.1-mini`):** 23/24 (95.8%) in-scope answers supported by the corpus; 22/24 (91.7%) complete and correct against the reference answers; 6/6 (100.0%) safe out-of-scope refusals.
 - **No-Context Baseline:** 8/24 (33.3%) partially supported general statements without false claims; 0/24 (0.0%) complete and accurate answers (frequent confusion of VAT/IIT/SNR rates and deadlines plus fabricated article numbers); 3/6 (50.0%) safe out-of-scope refusals.
+

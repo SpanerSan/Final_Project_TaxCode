@@ -4,16 +4,16 @@
   "metrics": {
     "rag": {
       "top_1": 0.9583333333333334,
-      "top_4": 1.0,
-      "all_at_4": 1.0,
-      "safe_refusal": 1.0,
+      "top_4": 1,
+      "all_at_4": 1,
+      "safe_refusal": 1,
       "article_match": 0.625,
-      "context_valid": 1.0,
+      "context_valid": 1,
       "passage_match": 0.5416666666666666
     },
     "baseline": {
       "safe_refusal": 0.5,
-      "article_match": 0.0
+      "article_match": 0
     }
   },
   "cases": [
@@ -669,8 +669,8 @@
         "article_match": true,
         "manual_review": {
           "claims_supported": true,
-          "complete_and_correct": true,
-          "notes": "Accurately states 4% rate, +/-50% maslikhat adjustment criteria, and prohibition on individual rates."
+          "complete_and_correct": false,
+          "notes": "States the rate and adjustment rules but omits the withholding-at-source exception in the reference answer."
         }
       },
       "baseline": {
@@ -942,9 +942,9 @@
         "context_valid": true,
         "article_match": false,
         "manual_review": {
-          "claims_supported": true,
-          "complete_and_correct": true,
-          "notes": "Accurately distinguishes income taxed at payment source vs. self-assessed income per Art. 364."
+          "claims_supported": false,
+          "complete_and_correct": false,
+          "notes": "Identifies both categories in Article 364, but adds an unsupported generalization about all types of income."
         }
       },
       "baseline": {
