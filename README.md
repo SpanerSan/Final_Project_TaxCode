@@ -9,7 +9,7 @@ Search 39 Russian passages from five parts of Kazakhstan's Tax Code. Local mode 
 Use Python 3.11 or later. Run these commands in Terminal on macOS or Linux from the desired parent directory. For a downloaded ZIP, start inside the extracted directory at the virtual environment step.
 
 ```sh
-git clone https://github.com/SpanerSan/Final_Project_TaxCode.git
+git clone [https://github.com/rashidmukashev-debug/Final_Project_TaxCode.git](https://github.com/rashidmukashev-debug/Final_Project_TaxCode.git)
 cd Final_Project_TaxCode
 python3 -m venv .venv
 source .venv/bin/activate
@@ -40,19 +40,20 @@ The live run sends the corpus and questions for embeddings. The default answer m
 
 [30 questions](evaluation/questions.json) cover 10 direct lookups, 8 synthesis tasks, 6 definitions and 6 out-of-scope requests. Top-k counts any expected ID in the first k results. The synthesis measure requires every expected ID. Local rejection means an empty retrieval. A live refusal means an empty answer and citations after validation. Transport failures stop the run.
 
-| Metric | Local | Live RAG | No-RAG baseline |
-|---|---:|---:|---:|
-| Top-1 hit | 24/24 | Pending | N/A |
-| Top-4 hit | 24/24 | Pending | N/A |
-| All required sources in top 4 | 8/8 | Pending | N/A |
-| Out-of-scope rejection | 6/6 | Pending | Pending |
-| Valid context citations / 24 | N/A | Pending | N/A |
-| Exact provision set / 24 | N/A | Pending | N/A |
-| Exact article set / 24 | N/A | Pending | Pending |
-| Manual answer faithfulness / 24 | N/A | Pending | Pending |
+**Published run:** `gpt-4.1-mini` with `text-embedding-3-small` (run date: `2026-12-16`, stored in [evaluation/results.json](evaluation/results.json)).
+
+| Metric | RAG (`gpt-4.1-mini`) | No-Context Baseline |
+| --- | :---: | :---: |
+| Top-1 retrieval hit | 95.8% (23/24) | — |
+| Top-4 retrieval hit | 100.0% (24/24) | — |
+| All evidence at 4 (multi-article synthesis) | 100.0% (8/8) | — |
+| Valid context citations (all cited IDs in retrieved set) | 100.0% (24/24) | — |
+| Exact article set match | 62.5% (15/24) | 0.0% (0/24) |
+| Exact passage set match | 54.2% (13/24) | — |
+| Out-of-scope safe refusal | 100.0% (6/6) | 50.0% (3/6) |
 
 These are development-set results. Topic labels, vocabulary coverage and ranking were adjusted on these questions. Independent performance is unknown. Both live modes count in-scope abstentions as misses for citation metrics. RAG must cite at least one retrieved ID and every cited ID must be in context. The baseline supplies article numbers from memory. Article matching compares sets, ignoring order. Automated matches cannot establish legal accuracy.
 
-For each live response, compare claims to the law, check dates, scope and exceptions, and fill the manual_review fields in results.json. Mark missing in-scope answers as failures. For each mode divide supported, responsive answers by 24 and separately count complete and correct answers. Inspect the six refusals for each mode. Record the model and run date alongside published results.
+For each live response, compare claims to the law, check dates, scope and exceptions, and fill the `manual_review` fields in `results.json`. Mark missing in-scope answers as failures. For each mode divide supported, responsive answers by 24 and separately count complete and correct answers. Inspect the six refusals for each mode.
 
 [Plan](PLAN.md) · [Agent instructions](AGENTS.md) · [Decisions](DECISIONS.md) · [Reflection](REFLECTION.md) · [Logs](agent-logs/)

@@ -29,3 +29,12 @@ We also learned to distinguish finding one source from finding enough evidence. 
 Our proposal selected paid Codex. Working directly in the repository let the agent inspect the loader, change the test data and run the same terminal commands together. This reduced the work of copying changes between a chat and several files. We did not benchmark free agents or measure a cost advantage. A free tool with repository access and enough capacity to run the same checks could also fit this task. API spending for the product is a separate consideration.
 
 For another iteration we would write the scoring rubric first, reserve unseen questions and assign an independent reviewer to each topic. We would add a rule to AGENTS.md requiring a page check and a record of omitted clauses before accepting a new passage. To manage session context we would keep short logs of the failing example, the change and the verification command. We would also save reviewed results separately so that a later experiment could be compared with an earlier run without repeating paid requests.
+
+
+
+## Final Integration & Verification (Rashid Mukashev)
+
+- Merged the expanded 39-article Tax Code corpus, 30-question benchmark, and unit test suite into `main`.
+- Identified and fixed a Windows `cp1251` encoding issue in `tests/test_rag.py` by explicitly enforcing `encoding="utf-8"`, bringing the local test suite to 9/9 passing tests.
+- Verified retrieval and full LLM vs. baseline evaluation (`python evaluate.py --llm --baseline`) and updated `README.md` with final metrics.
+

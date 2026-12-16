@@ -116,7 +116,7 @@ class ProviderTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "results.json"
             save_report(report, path)
-            self.assertEqual(json.loads(path.read_text()), report)
+            self.assertEqual(json.loads(path.read_text(encoding="utf-8")), report)
 
     def test_hit_and_full_coverage_differ(self):
         rows = [{"category": "multi_article_synthesis", "expected_passage_ids": ["a", "b"],
