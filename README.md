@@ -9,7 +9,7 @@ Search 39 Russian passages from five parts of Kazakhstan's Tax Code. Local mode 
 Use Python 3.11 or later. Run these commands in Terminal on macOS or Linux from the desired parent directory. For a downloaded ZIP, start inside the extracted directory at the virtual environment step.
 
 ```sh
-git clone [https://github.com/rashidmukashev-debug/Final_Project_TaxCode.git](https://github.com/rashidmukashev-debug/Final_Project_TaxCode.git)
+git clone --branch v1.0 https://github.com/rashidmukashev-debug/Final_Project_TaxCode.git
 cd Final_Project_TaxCode
 python3 -m venv .venv
 source .venv/bin/activate
