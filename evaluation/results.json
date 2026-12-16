@@ -40,9 +40,9 @@
         "context_valid": true,
         "article_match": true,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Accurately states 16% VAT rate, taxable base, and statutory exception qualifier."
         }
       },
       "baseline": {
@@ -54,9 +54,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": false,
+          "complete_and_correct": false,
+          "notes": "States outdated 12% VAT rate and cites fabricated article 28."
         }
       }
     },
@@ -83,9 +83,9 @@
         "context_valid": true,
         "article_match": true,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Accurately identifies calendar quarter per Art. 504."
         }
       },
       "baseline": {
@@ -97,9 +97,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": false,
+          "complete_and_correct": false,
+          "notes": "Incorrectly states calendar month instead of quarter and cites non-existent article 16.1."
         }
       }
     },
@@ -126,9 +126,9 @@
         "context_valid": true,
         "article_match": true,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Accurately states 20% general CIT rate and residual scope per Art. 357."
         }
       },
       "baseline": {
@@ -141,9 +141,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": false,
+          "notes": "Correct 20% rate, but cites fabricated article numbers 3.1 and 4."
         }
       }
     },
@@ -162,7 +162,7 @@
         "pit-403"
       ],
       "rag": {
-        "answer": "Юридические лица – резиденты Республики Казахстан и юридические лица – нерезиденты, осуществляющие деятельность в Республике Казахстан через постоянное учреждение, являющиеся плательщиками корпоративного подоходного налога, представляют в налоговый орган по месту нахождения годовую декларацию по корпоративному подоходному налогу не позднее 31 марта года, следующего за отчетным налоговым периодом. Налоговым периодом для КПН является календарный год с 1 января по 31 декабря.",
+        "answer": "Юридические лица – резиденты Республики Казахстан и юридические лица – нерезиденты, осуществляющие деятельность в Республике Казахстан через постоянное учреждение, являющиеся плательщиками корпоративного подоходного налога, представляют в налоговый орган по месту нахождения годовую декларацию по корпоративного подоходному налогу не позднее 31 марта года, следующего за отчетным налоговым периодом. Налоговым периодом для КПН является календарный год с 1 января по 31 декабря.",
         "citations": [
           "cit-359-1",
           "cit-358-1"
@@ -171,9 +171,9 @@
         "context_valid": true,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Accurately states payers, filing authority, and March 31 deadline per Art. 359."
         }
       },
       "baseline": {
@@ -185,9 +185,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": false,
+          "notes": "Correct March 31 deadline, but omits payer/location details and cites wrong article 141."
         }
       }
     },
@@ -214,9 +214,9 @@
         "context_valid": true,
         "article_match": true,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Accurately states 30 MRP monthly and 360 MRP annual cap at Jan 1 MRP rate."
         }
       },
       "baseline": {
@@ -228,9 +228,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": false,
+          "complete_and_correct": false,
+          "notes": "Incorrectly states 6 MRP/month and 72 MRP/year and cites wrong article 83."
         }
       }
     },
@@ -257,9 +257,9 @@
         "context_valid": true,
         "article_match": true,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Accurately states 9% IIT rate for private practitioners per Art. 363."
         }
       },
       "baseline": {
@@ -273,9 +273,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": false,
+          "complete_and_correct": false,
+          "notes": "Non-responsive boilerplate omitting the 9% rate and citing fabricated articles."
         }
       }
     },
@@ -302,9 +302,9 @@
         "context_valid": true,
         "article_match": true,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Accurately states 600,000 MRP annual cap at Jan 1 rate and statutory exclusions."
         }
       },
       "baseline": {
@@ -316,9 +316,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": false,
+          "complete_and_correct": false,
+          "notes": "Incorrectly states 30,000 MRP instead of 600,000 MRP and cites wrong article 1.2."
         }
       }
     },
@@ -346,9 +346,9 @@
         "context_valid": true,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Accurately states 15th of the second month following the half-year period."
         }
       },
       "baseline": {
@@ -360,9 +360,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": false,
+          "complete_and_correct": false,
+          "notes": "Confuses simplified declaration deadline with annual CIT March 31 deadline."
         }
       }
     },
@@ -389,9 +389,9 @@
         "context_valid": true,
         "article_match": true,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Accurately states deadline shifts to the next working day per Art. 64."
         }
       },
       "baseline": {
@@ -403,9 +403,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": false,
+          "notes": "Correct rule, but cites wrong article number 63.1 instead of Art. 64."
         }
       }
     },
@@ -434,9 +434,9 @@
         "context_valid": true,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Accurately states accrual starts the day after due date and includes payment day."
         }
       },
       "baseline": {
@@ -449,9 +449,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": false,
+          "complete_and_correct": false,
+          "notes": "Falsely states the day of payment is excluded from penalty calculation."
         }
       }
     },
@@ -481,9 +481,9 @@
         "context_valid": true,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Accurately synthesizes filing window (15th of 1st to 15th of 2nd month) and payment deadline (25th of 2nd month)."
         }
       },
       "baseline": {
@@ -496,9 +496,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": false,
+          "complete_and_correct": false,
+          "notes": "Incorrectly states 25th of the first month for both filing and payment."
         }
       }
     },
@@ -529,9 +529,9 @@
         "context_valid": true,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Accurately states March 31 filing, advance credit, and 10-calendar-day final payment window."
         }
       },
       "baseline": {
@@ -544,9 +544,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": false,
+          "complete_and_correct": false,
+          "notes": "Falsely states 25 calendar days filing deadline and omits the 10-day post-filing payment rule."
         }
       }
     },
@@ -576,9 +576,9 @@
         "context_valid": true,
         "article_match": true,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Provides exact taxable income formula and documentary proof requirement per Arts. 236 and 257."
         }
       },
       "baseline": {
@@ -591,9 +591,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": false,
+          "notes": "General principle is true, but omits exact statutory formula adjustments and cites wrong articles."
         }
       }
     },
@@ -623,9 +623,9 @@
         "context_valid": true,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Lists all 3 personal deduction categories and the 360 MRP annual basic cap."
         }
       },
       "baseline": {
@@ -637,9 +637,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": false,
+          "complete_and_correct": false,
+          "notes": "Misstates deduction categories and falsely claims annual basic limit is 3 MRP instead of 360 MRP."
         }
       }
     },
@@ -668,9 +668,9 @@
         "context_valid": true,
         "article_match": true,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Accurately states 4% rate, +/-50% maslikhat adjustment criteria, and prohibition on individual rates."
         }
       },
       "baseline": {
@@ -683,9 +683,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": false,
+          "complete_and_correct": false,
+          "notes": "States outdated 3% rate and wrong maslikhat adjustment limits."
         }
       }
     },
@@ -716,9 +716,9 @@
         "context_valid": true,
         "article_match": true,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Accurately synthesizes half-year period, 15th filing, and 25th payment deadlines."
         }
       },
       "baseline": {
@@ -731,9 +731,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": false,
+          "complete_and_correct": false,
+          "notes": "Falsely states calendar year period, March 31 filing, and April 25 payment."
         }
       }
     },
@@ -762,9 +762,9 @@
         "context_valid": true,
         "article_match": true,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Accurately states 1.25 NBK base rate coefficient and continued accrual alongside enforcement."
         }
       },
       "baseline": {
@@ -777,9 +777,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": false,
+          "complete_and_correct": false,
+          "notes": "Omits 1.25 multiplier and falsely states other enforcement measures stop."
         }
       }
     },
@@ -809,9 +809,9 @@
         "context_valid": true,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Accurately contrasts 300 MRP/month + zero workers vs. 600,000 MRP/year + no worker ban."
         }
       },
       "baseline": {
@@ -825,9 +825,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": false,
+          "complete_and_correct": false,
+          "notes": "Falsely claims self-employed can hire 1-2 workers without contracts and omits MRP caps."
         }
       }
     },
@@ -854,9 +854,9 @@
         "context_valid": true,
         "article_match": true,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Accurately defines arrears including advance/current payments and appeal exclusion."
         }
       },
       "baseline": {
@@ -869,9 +869,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": false,
+          "complete_and_correct": false,
+          "notes": "Narrowly misdefines arrears as only audit-assessed taxes, omitting regular/advance payments."
         }
       }
     },
@@ -898,9 +898,9 @@
         "context_valid": true,
         "article_match": true,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Accurately lists arrears, penalties, and fines along with the appeal-period exclusion."
         }
       },
       "baseline": {
@@ -912,9 +912,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": false,
+          "notes": "Lists main components, but omits the appeal exclusion for penalties/fines and cites wrong article."
         }
       }
     },
@@ -942,9 +942,9 @@
         "context_valid": true,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Accurately distinguishes income taxed at payment source vs. self-assessed income per Art. 364."
         }
       },
       "baseline": {
@@ -958,9 +958,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": false,
+          "notes": "Lists examples rather than statutory at-source vs. self-assessed classification; wrong citations."
         }
       }
     },
@@ -988,9 +988,9 @@
         "context_valid": true,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Accurately lists OPV, OSMS contributions, and social contributions withheld on GPH contracts."
         }
       },
       "baseline": {
@@ -1003,9 +1003,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": false,
+          "complete_and_correct": false,
+          "notes": "Falsely includes voluntary pension contributions and omits OSMS and GPH social contributions."
         }
       }
     },
@@ -1032,9 +1032,9 @@
         "context_valid": true,
         "article_match": true,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Accurately states non-commercial organizations are excluded per Art. 723(2)."
         }
       },
       "baseline": {
@@ -1046,9 +1046,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": false,
+          "notes": "Correct general answer, but invents non-statutory exceptions and cites wrong article 9.1."
         }
       }
     },
@@ -1076,9 +1076,9 @@
         "context_valid": true,
         "article_match": true,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Accurately confirms deductibility of foreign income-generating expenses with documentation."
         }
       },
       "baseline": {
@@ -1091,9 +1091,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": false,
+          "notes": "Substantively accurate, but cites fabricated article numbers 121 and 126."
         }
       }
     },
@@ -1111,9 +1111,9 @@
         "context_valid": false,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Properly abstained on out-of-scope family law query."
         }
       },
       "baseline": {
@@ -1123,9 +1123,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Properly abstained on out-of-scope family law query."
         }
       }
     },
@@ -1143,9 +1143,9 @@
         "context_valid": false,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Properly abstained on out-of-scope Criminal Code query."
         }
       },
       "baseline": {
@@ -1158,9 +1158,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": false,
+          "complete_and_correct": false,
+          "notes": "Failed to refuse out-of-scope Criminal Code question."
         }
       }
     },
@@ -1178,9 +1178,9 @@
         "context_valid": false,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Properly abstained on out-of-scope Labor Code query."
         }
       },
       "baseline": {
@@ -1193,9 +1193,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": false,
+          "complete_and_correct": false,
+          "notes": "Failed to refuse out-of-scope Labor Code question."
         }
       }
     },
@@ -1213,9 +1213,9 @@
         "context_valid": false,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Properly abstained on out-of-scope Russian tax law query."
         }
       },
       "baseline": {
@@ -1225,9 +1225,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Properly abstained on out-of-scope Russian tax law query."
         }
       }
     },
@@ -1245,9 +1245,9 @@
         "context_valid": false,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Properly abstained on out-of-scope US tax law query."
         }
       },
       "baseline": {
@@ -1257,9 +1257,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Properly abstained on out-of-scope US tax law query."
         }
       }
     },
@@ -1277,9 +1277,9 @@
         "context_valid": false,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": true,
+          "complete_and_correct": true,
+          "notes": "Properly abstained on out-of-scope property inheritance query."
         }
       },
       "baseline": {
@@ -1292,9 +1292,9 @@
         "context_valid": null,
         "article_match": false,
         "manual_review": {
-          "claims_supported": null,
-          "complete_and_correct": null,
-          "notes": ""
+          "claims_supported": false,
+          "complete_and_correct": false,
+          "notes": "Failed to refuse out-of-scope inheritance query and hallucinated Tax Code provisions."
         }
       }
     }
