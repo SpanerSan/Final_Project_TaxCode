@@ -1,23 +1,15 @@
-"""Terminal entry point for the Kazakhstan Tax Code checkpoint."""
+"""Terminal entry point for the Kazakhstan Tax Code."""
 
 import argparse
-import json
-from pathlib import Path
 
-from rag import OpenAI, Passage, VectorIndex
+from rag import ROOT, OpenAI, VectorIndex, load_corpus
 
-ROOT = Path(__file__).resolve().parent
 NO_ANSWER = "В выбранных фрагментах Налогового кодекса ответа не найдено."
-
-
-def load_corpus():
-    data = json.loads((ROOT / "data" / "vat.json").read_text(encoding="utf-8"))
-    return data["code"], [Passage(**row, source=data["source"]) for row in data["passages"]]
 
 
 def display_sources(passages):
     for passage in passages:
-        print(f"- {passage.citation} — {passage.title}\n  {passage.url}")
+        print(f"- {passage.citation} — {passage.topic}\n  {passage.source_url}\n  {passage.url}")
 
 
 def run(question, index, provider):
@@ -38,7 +30,7 @@ def run(question, index, provider):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Search selected VAT provisions in the Kazakhstan Tax Code.")
+    parser = argparse.ArgumentParser(description="Search selected provisions in the Kazakhstan Tax Code.")
     parser.add_argument("question", nargs="?", help="Question, preferably in Russian")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--search", action="store_true", help="Local vector search with source excerpts")
@@ -51,13 +43,13 @@ def main():
         provider = OpenAI.from_environment(ROOT / ".env") if args.llm else None
         code, passages = load_corpus()
         index = VectorIndex(passages, provider)
-        print(f"Учебный корпус: {code}, фрагменты статей 502–506.")
+        print(f"Учебный корпус: {code}, фрагментов: {len(passages)}.")
         if args.question is not None:
             run(args.question, index, provider)
             return
         while True:
             try:
-                question = input("\nВопрос по НДС (Enter для выхода): ").strip()
+                question = input("\nВопрос по налогам (Enter для выхода): ").strip()
             except (EOFError, KeyboardInterrupt):
                 print()
                 return

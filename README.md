@@ -1,48 +1,58 @@
 # Tax Code Assistant
 
-Narxoz University CSS4007 Artificial Intelligence project by Rashid Mukashev and Nadir Bairamov.
+CSS4007 Artificial Intelligence, Narxoz University. Rashid Mukashev and Nadir Bairamov.
 
-The checkpoint is a terminal app for searching selected Russian-language VAT provisions from the Kazakhstan Tax Code. It prints an article, provision number, and link to the official source. With OpenAI API access it retrieves evidence using embeddings and generates an answer from that evidence.
+Search 39 Russian passages from five parts of Kazakhstan's Tax Code. Local mode prints an excerpt and links to the law. API mode generates a Russian answer and cites the retrieved provisions. Coverage is limited to the bundled snapshot.
 
-## Run the checkpoint
+## Setup
 
-Requirements: Python 3.11 or later. The Python standard library is sufficient.
+Use Python 3.11 or later. Run these commands in Terminal on macOS or Linux from the desired parent directory. For a downloaded ZIP, start inside the extracted directory at the virtual environment step.
 
 ```sh
 git clone https://github.com/SpanerSan/Final_Project_TaxCode.git
 cd Final_Project_TaxCode
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 python3 main.py --search "Какая базовая ставка НДС?"
-```
-
-The default mode and `--search` use local weighted word vectors and cosine similarity. They display the top source excerpt, including the article number and the PDF page. Omit the question to use the interactive prompt.
-
-To generate an answer, set `OPENAI_API_KEY` in your environment or copy `.env.example` to `.env` and set the key there. Then run:
-
-```sh
-python3 main.py --llm "Какой срок подачи декларации по НДС?"
-```
-
-In this mode the app embeds the passages and question, ranks passages by cosine similarity, and sends the four highest-ranked passages to the model. The model returns the answer and IDs of supporting passages. The app validates the IDs and creates citations using the stored article, provision, and source URL. The default models are `text-embedding-3-small` and `gpt-4.1-mini`. The API receives the question and selected passages in generation mode.
-
-## Data
-
-`data/vat.json` contains nine selected passages from Articles 502–506 of the [officially published Tax Code PDF](https://www.gov.kz/api/v1/public/assets/2026/6/15/8ec094fb07c909eda80931a562901431_original.5413202.pdf) (Law No. 214-VIII of 18 July 2025, PDF pages 696–699). The passages retain the source wording with line breaks joined. Topic labels are search metadata. The [code record in Әділет](https://adilet.zan.kz/rus/docs/K2500000214) can be used to check updates. The bundled sample is static and limited to these VAT provisions.
-
-## Checkpoint evaluation
-
-```sh
 python3 evaluate.py
 python3 -m unittest discover -s tests -v
-python3 evaluate.py --llm  # Requires an OpenAI API key
 ```
 
-The local retrieval check returned the expected article and provision as the top result for all 9 in-scope questions. The tenth question was about divorce and returned no match. The test set is a small checkpoint sample. The automated API tests use simulated responses. Live answer generation, answer faithfulness, and citation correctness still need to be evaluated against the provider.
+The local commands work offline with an empty environment. On Windows use `.venv\Scripts\Activate.ps1` in PowerShell and run Python with `python`. Omit the question to enter interactive mode. Press Enter on an empty line to exit.
 
-The December release plan covers expansion of the corpus, manual review of answers and citations on 30 questions, and comparison against an LLM without retrieval.
+For live generation, copy `.env.example` to `.env` once and paste your own API key after `OPENAI_API_KEY=` in a local editor. An exported variable takes precedence. Keep the file private. Live evaluation uses paid API requests.
 
-## Project records
+```sh
+python3 main.py --llm "Когда надо подать упрощенную декларацию?"
+python3 evaluate.py --llm --baseline
+```
 
-- [Plan](PLAN.md)
-- [Agent instructions](AGENTS.md)
-- [First agent session](agent-logs/01-checkpoint-build.md)
-- [Design decisions](DECISIONS.md)
+The live run sends the corpus and questions for embeddings. The default answer model is `gpt-4.1-mini`. The baseline gets the same questions and model with no retrieved text, reference answers or ID list. A completed run replaces `evaluation/results.json`. Copy reviewed results before rerunning. A local run only prints retrieval metrics. With HTTP 429 check the reported error code and API balance or rate limits.
+
+## Data Sources, Libraries & Attribution
+
+- [Әділет, Kazakhstan Tax Code No. 214-VIII of 18 July 2025](https://adilet.zan.kz/rus/docs/K2500000214) supplies the Russian legal text. Article anchors come from the [official HTML edition](https://old.adilet.zan.kz/rus/docs/K2500000214). Page links use the [government PDF](https://www.gov.kz/api/v1/public/assets/2026/6/15/8ec094fb07c909eda80931a562901431_original.5413202.pdf). Pages refer to the start of the excerpt. Selected clauses omit intervening material. Article 363 uses the HTML table in reading order.
+- VAT 9, corporate income tax 7, individual income tax 7, special regimes 8, administration 8. The loader converts the original VAT format in memory. Each new record has id, article, provision, topic, source_url, pdf_page and text. Topic labels aid search. Only statutory text and citation metadata enter the generation context.
+- [Python standard library](https://docs.python.org/3.11/library/) provides JSON, text processing, math, HTTP, command parsing and unittest. [OpenAI embeddings](https://developers.openai.com/api/docs/guides/embeddings) and the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create) power live mode. Codex assisted with implementation, testing and documentation.
+
+## Evaluation
+
+[30 questions](evaluation/questions.json) cover 10 direct lookups, 8 synthesis tasks, 6 definitions and 6 out-of-scope requests. Top-k counts any expected ID in the first k results. The synthesis measure requires every expected ID. Local rejection means an empty retrieval. A live refusal means an empty answer and citations after validation. Transport failures stop the run.
+
+| Metric | Local | Live RAG | No-RAG baseline |
+|---|---:|---:|---:|
+| Top-1 hit | 24/24 | Pending | N/A |
+| Top-4 hit | 24/24 | Pending | N/A |
+| All required sources in top 4 | 8/8 | Pending | N/A |
+| Out-of-scope rejection | 6/6 | Pending | Pending |
+| Valid context citations / 24 | N/A | Pending | N/A |
+| Exact provision set / 24 | N/A | Pending | N/A |
+| Exact article set / 24 | N/A | Pending | Pending |
+| Manual answer faithfulness / 24 | N/A | Pending | Pending |
+
+These are development-set results. Topic labels, vocabulary coverage and ranking were adjusted on these questions. Independent performance is unknown. Both live modes count in-scope abstentions as misses for citation metrics. RAG must cite at least one retrieved ID and every cited ID must be in context. The baseline supplies article numbers from memory. Article matching compares sets, ignoring order. Automated matches cannot establish legal accuracy.
+
+For each live response, compare claims to the law, check dates, scope and exceptions, and fill the manual_review fields in results.json. Mark missing in-scope answers as failures. For each mode divide supported, responsive answers by 24 and separately count complete and correct answers. Inspect the six refusals for each mode. Record the model and run date alongside published results.
+
+[Plan](PLAN.md) · [Agent instructions](AGENTS.md) · [Decisions](DECISIONS.md) · [Reflection](REFLECTION.md) · [Logs](agent-logs/)
