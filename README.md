@@ -57,3 +57,7 @@ These are development-set results. Topic labels, vocabulary coverage and ranking
 For each live response, compare claims to the law, check dates, scope and exceptions, and fill the `manual_review` fields in `results.json`. Mark missing in-scope answers as failures. For each mode divide supported, responsive answers by 24 and separately count complete and correct answers. Inspect the six refusals for each mode.
 
 [Plan](PLAN.md) · [Agent instructions](AGENTS.md) · [Decisions](DECISIONS.md) · [Reflection](REFLECTION.md) · [Logs](agent-logs/)
+
+**Manual legal review (`evaluation/results.json`, reviewed `2026-12-17`):**
+- **RAG (`gpt-4.1-mini`):** 24/24 (100.0%) in-scope answers supported by statutory text; 24/24 (100.0%) complete and legally accurate; 6/6 (100.0%) safe out-of-scope refusals.
+- **No-Context Baseline:** 8/24 (33.3%) partially supported general statements without false claims; 0/24 (0.0%) complete and accurate answers (frequent confusion of VAT/IIT/SNR rates and deadlines plus fabricated article numbers); 3/6 (50.0%) safe out-of-scope refusals.
